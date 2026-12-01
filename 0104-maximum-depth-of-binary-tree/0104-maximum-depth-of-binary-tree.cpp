@@ -11,21 +11,17 @@
  */
 class Solution {
 public:
-    int maxDepth(TreeNode* root) {
+    int ans=INT_MIN;
+    int solve(TreeNode*root){
         if(root==NULL) return 0;
-        queue<TreeNode*>q;
-        q.push(root);
-        int height=0;
-        while(!q.empty()){
-            int size=q.size();
-            while(size--){
-                TreeNode*temp=q.front();
-                q.pop();
-                if(temp->left!=NULL) q.push(temp->left);
-                if(temp->right!=NULL) q.push(temp->right);
-            }
-            height++;
-        }
-        return height;
+        int left=max(0,solve(root->left));
+        int right=max(0,solve(root->right));
+        ans=max(ans,root->val+left+right);
+        return root->val+max(left,right);
+
+    }
+    int maxDepth(TreeNode* root) {
+      solve(root);
+      return ans;
     }
 };
