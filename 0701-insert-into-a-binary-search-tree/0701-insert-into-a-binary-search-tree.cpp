@@ -12,14 +12,15 @@
 class Solution {
 public:
     TreeNode* insertIntoBST(TreeNode* root, int val) {
-        TreeNode*newNode=new TreeNode(val);
-        if(root==NULL) return newNode;
-        if(root->val<newNode->val){
-            root->right=insertIntoBST(root->right,val);
-        }
-        else if(root->val>newNode->val){
+           TreeNode*newNode=new TreeNode(val);
+           if(root==NULL) return newNode;
+           if(root->val>val){
             root->left=insertIntoBST(root->left,val);
-        }
-        return root;
+           }
+           else {
+            root->right=insertIntoBST(root->right,val);
+           }
+           return root;
+
     }
 };
