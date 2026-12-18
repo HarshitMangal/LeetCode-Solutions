@@ -9,12 +9,13 @@
 class Solution {
 public:
     bool hasCycle(ListNode *head) {
-        ListNode*slow=head;
-        ListNode*fast=head;
-        while(fast!=NULL&&fast->next!=NULL){
-            slow=slow->next;
-            fast=fast->next->next;
-            if(slow==fast) return true;
+        // if(head==NULL||head->next==NULL) return false;
+        //brute foece
+        unordered_map<ListNode*,int>mp;
+        while(head!=NULL){
+            if(mp.find(head)!=mp.end()) return true;
+            mp[head]++;
+            head=head->next;
 
         }
         return false;
